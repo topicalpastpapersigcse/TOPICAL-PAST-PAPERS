@@ -227,7 +227,7 @@ function renderSubjectPage(subject, filter=''){
 }
 
 function openPdf(file){
-  const url=new URL(file,window.location.href); url.hash='view=FitH'; const w=window.open(url.href,'_blank','noopener,noreferrer');
+  const url=new URL(file,window.location.href); url.hash=url.pathname.includes('/assets/chemistry/')?'zoom=100':'view=FitH'; const w=window.open(url.href,'_blank','noopener,noreferrer');
   if(!w) showToast('Allow pop-ups for this website, then try again.');
 }
 function requestResource(topic,kind){
