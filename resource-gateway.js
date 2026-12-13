@@ -1,6 +1,6 @@
 // Subject resource gateway — four main options only.
 (() => {
-  const BUILD = '38';
+  const BUILD = '40';
   const hero = document.getElementById('subjectHero');
   const page = document.getElementById('subjectPage');
   const toolbar = page?.querySelector('.subject-toolbar');
