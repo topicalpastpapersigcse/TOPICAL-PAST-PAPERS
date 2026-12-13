@@ -18,12 +18,13 @@
     .topical-only-page .subject-hero{margin-top:0}
     @media(max-width:620px){.topical-page-intro{padding:17px}.topical-page-intro h2{font-size:23px}}
   </style>
+  <link rel="stylesheet" href="study-hub-v2.css?v=50">
 </head>
-<body class="topical-only-page">
+<body class="topical-only-page hub-v2">
   <aside class="sidebar">
     <a class="brand" href="index.html" aria-label="Study Hub dashboard">
       <span class="brand-mark"><i></i><i></i><i></i></span>
-      <span class="brand-copy"><b>Topical IGCSE</b><small>Past Papers</small></span>
+      <span class="brand-copy"><b>Study Hub</b><small>CAMBRIDGE IGCSE</small></span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
@@ -155,16 +156,16 @@
 
   <script src="app-config.js?v=25"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=50"></script>
   <script src="v12-ui.js?v=25"></script>
   <script src="v15-payment-reset.js?v=35"></script>
-  <script src="v16-navigation-tools.js?v=40" data-v16-navigation-tools="true"></script>
+  <script src="v16-navigation-tools.js?v=50" data-v16-navigation-tools="true"></script>
   <script>
     (() => {
       const params = new URLSearchParams(location.search);
       const subject = params.get('subject');
       if (!subject) {
-        location.replace('index.html?build=40');
+        location.replace('index.html?build=50');
         return;
       }
 
@@ -173,7 +174,7 @@
         const newBack = oldBack.cloneNode(true);
         oldBack.replaceWith(newBack);
         newBack.addEventListener('click', () => {
-          location.href = `index.html?subject=${encodeURIComponent(subject)}&build=40`;
+          location.href = `index.html?subject=${encodeURIComponent(subject)}&build=50`;
         });
       }
 
@@ -183,5 +184,6 @@
       document.title = `${names[subject] || 'Subject'} Topical Past Papers | Topical IGCSE`;
     })();
   </script>
+  <script src="study-hub-v2.js?v=50"></script>
 </body>
 </html>

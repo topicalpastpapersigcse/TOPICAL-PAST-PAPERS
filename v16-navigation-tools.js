@@ -1,6 +1,6 @@
 // V16 — top study navigation only. The extra website-tools strip has been removed.
 (() => {
-  const BUILD = '40';
+  const BUILD = '50';
   const validSubjects = new Set(['maths', 'physics', 'chemistry', 'accounting']);
   const subjectNames = {
     maths: 'Mathematics',

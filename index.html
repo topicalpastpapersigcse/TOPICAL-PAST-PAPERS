@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#050914">
   <meta name="description" content="Topical IGCSE past papers covering every available syllabus topic from the last 5 years.">
-  <title>Topical IGCSE Past Papers</title>
+  <title>Study Hub | Cambridge IGCSE Revision &amp; Past Papers</title>
   <link rel="stylesheet" href="styles.css?v=25">
   <link rel="stylesheet" href="v12.css?v=25">
   <link rel="stylesheet" href="v15.css?v=38">
@@ -62,17 +62,18 @@
       #subjectPage .subject-hero .hero-metrics>div:last-child strong{font-size:18px!important}
     }
   </style>
+  <link rel="stylesheet" href="study-hub-v2.css?v=50">
 </head>
-<body>
+<body class="hub-v2">
   <aside class="sidebar">
-    <a class="brand" href="index.html?build=40" aria-label="Study Hub dashboard">
+    <a class="brand" href="index.html?build=50" aria-label="Study Hub dashboard">
       <span class="brand-mark"><i></i><i></i><i></i></span>
-      <span class="brand-copy"><b>Topical IGCSE</b><small>Past Papers</small></span>
+      <span class="brand-copy"><b>Study Hub</b><small>CAMBRIDGE IGCSE</small></span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link" data-page="subjects" href="index.html?build=40"><span class="nav-icon">▦</span><span>All Subjects</span></a>
-      <a class="nav-link" href="index.html?build=40#progress"><span class="nav-icon">↗</span><span>My Progress</span></a>
+      <a class="nav-link" data-page="subjects" href="index.html?build=50"><span class="nav-icon">▦</span><span>All Subjects</span></a>
+      <a class="nav-link" href="index.html?build=50#progress"><span class="nav-icon">↗</span><span>My Progress</span></a>
     </nav>
 
     <div class="side-heading">SUBJECT LIBRARY</div>
@@ -119,28 +120,33 @@
 
     <main>
       <section id="dashboardPage" class="page">
+<section class="hub-hero" aria-labelledby="hubWelcome">
+  <div class="hub-hero-copy"><span class="hub-kicker">CAMBRIDGE IGCSE · STUDY SMARTER</span><h1 id="hubWelcome">Your next grade<br>starts <em>here.</em></h1><p>Master every topic, practise real exam questions and build confidence, one study session at a time.</p><div class="hub-hero-actions"><a class="hub-primary" href="#subjects">Explore subjects <span>→</span></a><a class="hub-secondary" href="#progress">My progress</a></div><div class="hub-trust">✓ Topic-by-topic practice <span>·</span> ✓ Mark schemes where available</div></div>
+  <div class="hub-hero-panel"><span class="hub-kicker">YOUR STUDY PLAN</span><div class="hub-today"><span class="hub-orb">✦</span><div><b>Make today count</b><small>Pick up where you left off</small></div></div><a id="hubResume" class="hub-resume" href="topical-papers.html?subject=chemistry&build=50"><span><small>START PRACTISING</small><b>Chemistry topical papers</b></span><span>→</span></a><div class="hub-mini-progress"><div><span>Topics completed</span><b id="hubHeroProgress">0%</b></div><div class="hub-track"><i id="hubHeroBar"></i></div></div><span class="hub-panel-foot">Your progress is saved on this device.</span></div>
+</section>
         <section class="section-block home-dashboard" id="subjects">
           <div class="section-head home-head">
             <div>
               <span class="eyebrow"><i></i> HOME DASHBOARD</span>
-              <h1>Choose your subject</h1>
+              <h2>Explore your subjects</h2>
               <p>All four subjects are ready below. Open one to start practising.</p>
             </div>
             <div class="free-highlight"><span>★</span><div><b>Chemistry is free</b><small>Start practising without Premium</small></div></div>
           </div>
 
-          <div id="subjectGrid" class="subject-grid subjects-first"></div>
+          <div id="hubSearchResults" class="hub-search-results" hidden></div><div id="subjectGrid" class="subject-grid subjects-first"></div>
 
-          <div class="home-metrics home-metrics-after" id="progress">
+          <div class="hub-progress-heading" id="progress"><span class="hub-kicker">YOUR DASHBOARD</span><h2>Track your progress</h2><p>Small steps make a big difference. Mark topics complete as you revise.</p></div><div class="home-metrics home-metrics-after">
             <article class="stat-card progress-stat compact-progress">
               <div class="stat-title"><span>Study progress</span><strong id="overallPercent">0%</strong></div>
               <div class="ring" id="progressRing"><b id="ringText">0%</b></div>
               <small id="progressText">0 topics completed</small>
             </article>
             <article class="stat-card accent-card"><div class="stat-icon">✦</div><div><span>Available subjects</span><strong>4</strong><small>Clearly separated by subject</small></div></article>
-            <article class="stat-card"><div class="stat-icon">▤</div><div><span>Topical packs</span><strong id="topicCountStat">35</strong><small>Recent exam-style practice</small></div></article>
+            <article class="stat-card"><div class="stat-icon">▤</div><div><span>Topical packs</span><strong id="topicCountStat">—</strong><small>Recent exam-style practice</small></div></article>
           </div>
         </section>
+        <section class="hub-library"><div class="hub-library-head"><div><span class="hub-kicker">YOUR COLLECTION</span><h2>Saved topics</h2></div><a href="#subjects">Browse subjects →</a></div><div id="hubSaved"></div></section>
       </section>
 
       <section id="subjectPage" class="page" hidden>
@@ -206,11 +212,11 @@
   <div id="toast" class="toast" hidden></div>
   <script src="app-config.js?v=25"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=50"></script>
   <script src="v12-ui.js?v=25"></script>
   <script src="v15-payment-reset.js?v=38"></script>
-  <script src="resource-gateway.js?v=40"></script>
-  <script src="v16-navigation-tools.js?v=40" data-v16-navigation-tools="true"></script>
+  <script src="resource-gateway.js?v=50"></script>
+  <script src="v16-navigation-tools.js?v=50" data-v16-navigation-tools="true"></script>
   <script>
     document.addEventListener('click', event => {
       const card = event.target.closest('.subject-card');
@@ -219,5 +225,6 @@
       if (subjectButton) subjectButton.click();
     });
   </script>
+  <script src="study-hub-v2.js?v=50"></script>
 </body>
 </html>

@@ -161,7 +161,7 @@ function isPremiumActive(){
 }
 function totalQuestions(subject){return topics.filter(t=>t.subject===subject).reduce((a,t)=>a+(t.count||0),0)}
 function showToast(msg){els.toast.textContent=msg;els.toast.hidden=false;clearTimeout(showToast.t);showToast.t=setTimeout(()=>els.toast.hidden=true,3500)}
-function subjectUrl(subject){return `index.html?subject=${encodeURIComponent(subject)}`}
+function subjectUrl(subject){return `index.html?subject=${encodeURIComponent(subject)}&build=50`}
 
 function renderSideSubjects(){
   els.sideSubjects.innerHTML=subjectOrder.map(s=>{
@@ -189,7 +189,7 @@ function renderDashboardSubjects(filter=''){
 }
 
 function updateProgress(){
-  const done=getCompleted().size, pct=Math.round(done/topics.length*100);
+  const done=topics.filter(t=>getCompleted().has(t.id)).length, pct=Math.round(done/topics.length*100);
   els.overallPercent.textContent=`${pct}%`; els.ringText.textContent=`${pct}%`; els.progressText.textContent=`${done} of ${topics.length} topics completed`;
   els.progressRing.style.setProperty('--angle',`${pct*3.6}deg`);
 }
@@ -207,6 +207,7 @@ function topicCard(topic){
     <div class="topic-head"><div class="topic-number ${p.cls}">${topic.number}</div><div><h3>${topic.title}</h3><div class="topic-code">${topic.code}</div></div></div>
     <div class="topic-info"><span class="chip">${topic.count||'Topic'} questions</span><span class="chip">${answer?'Questions + mark scheme':'Question paper'}</span><span class="chip">${free?'Free':unlocked?'Premium active':'Premium'}</span></div>
     <ul class="subtopic-list">${topic.subtopics.slice(0,5).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="hub-topic-tools"><button type="button" data-hub-complete="${topic.id}" aria-pressed="false">○ Mark complete</button><button type="button" data-hub-save="${topic.id}" aria-pressed="false">☆ Save</button></div>
     <div class="topic-actions">
       <button class="${unlocked?'primary '+p.cls:'locked'}" data-resource="questions" data-id="${topic.id}" type="button">${unlocked?'Open questions ↗':'🔒 Unlock questions'}</button>
       ${answer?`<button class="${unlocked?'':'locked'}" data-resource="answers" data-id="${topic.id}" type="button">${unlocked?'Mark scheme ↗':'🔒 Unlock mark scheme'}</button>`:''}
@@ -221,7 +222,7 @@ function renderSubjectPage(subject, filter=''){
   document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active')); renderSideSubjects();
   const subTopics=topics.filter(t=>t.subject===subject), ans=subTopics.filter(t=>t.answers).length;
   els.subjectHero.className=`subject-hero ${p.cls}`;
-  els.subjectHero.innerHTML=`<div><span class="eyebrow" style="color:#fff9">CAMBRIDGE IGCSE ${meta.code}</span><h1>${meta.name}</h1><p>Every topic in the syllabus has topical questions from the last 5 years. Open question papers and supplied mark schemes in separate full-screen tabs.</p></div><div class="hero-metrics"><div><strong>${subTopics.length}</strong><span>Syllabus topics</span></div><div><strong>${totalQuestions(subject)}</strong><span>Questions</span></div><div><strong>${ans}</strong><span>Mark schemes</span></div><div><strong>${meta.access==='free'?'Free':'Premium'}</strong><span>Access</span></div></div>`;
+  els.subjectHero.innerHTML=`<div><span class="eyebrow" style="color:#fff9">CAMBRIDGE IGCSE ${meta.code}</span><h1>${meta.name}</h1><p>Practise topical questions from the last 5 years, read available mark schemes and track your revision.</p></div><div class="hero-metrics"><div><strong>${subTopics.length}</strong><span>Syllabus topics</span></div><div><strong>${totalQuestions(subject)}</strong><span>Questions</span></div><div><strong>${ans}</strong><span>Mark schemes</span></div><div><strong>${meta.access==='free'?'Free':'Premium'}</strong><span>Access</span></div></div>`;
   const q=filter.trim().toLowerCase(); const filtered=subTopics.filter(t=>!q || `${t.title} ${t.subtopics.join(' ')}`.toLowerCase().includes(q));
   els.topicGrid.innerHTML=filtered.map(topicCard).join(''); els.emptyTopics.hidden=filtered.length>0;
 }
@@ -233,7 +234,7 @@ function openPdf(file,subject){
 function requestResource(topic,kind){
   const unlocked=subjectMeta[topic.subject].access==='free'||isPremiumActive();
   if(!unlocked){showPremium();return}
-  const file=kind==='answers'?topic.answers:topic.questions; if(file) openPdf(file,topic.subject);
+  const file=kind==='answers'?topic.answers:topic.questions; if(file){ if(typeof window.studyHubOpenPaper==='function') window.studyHubOpenPaper(topic,kind); else openPdf(file,topic.subject); }
 }
 
 async function loadProfile(){
