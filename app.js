@@ -226,14 +226,14 @@ function renderSubjectPage(subject, filter=''){
   els.topicGrid.innerHTML=filtered.map(topicCard).join(''); els.emptyTopics.hidden=filtered.length>0;
 }
 
-function openPdf(file){
-  const url=new URL(file,window.location.href); url.hash=url.pathname.includes('/assets/chemistry/')?'zoom=100':'view=FitH'; const w=window.open(url.href,'_blank','noopener,noreferrer');
+function openPdf(file,subject){
+  const url=new URL(file,window.location.href); url.hash=subject==='chemistry'?'page=1&zoom=100':'view=FitH'; const w=window.open(url.href,'_blank','noopener,noreferrer');
   if(!w) showToast('Allow pop-ups for this website, then try again.');
 }
 function requestResource(topic,kind){
   const unlocked=subjectMeta[topic.subject].access==='free'||isPremiumActive();
   if(!unlocked){showPremium();return}
-  const file=kind==='answers'?topic.answers:topic.questions; if(file) openPdf(file);
+  const file=kind==='answers'?topic.answers:topic.questions; if(file) openPdf(file,topic.subject);
 }
 
 async function loadProfile(){
