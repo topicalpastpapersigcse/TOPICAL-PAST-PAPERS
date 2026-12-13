@@ -161,7 +161,7 @@ function isPremiumActive(){
 }
 function totalQuestions(subject){return topics.filter(t=>t.subject===subject).reduce((a,t)=>a+(t.count||0),0)}
 function showToast(msg){els.toast.textContent=msg;els.toast.hidden=false;clearTimeout(showToast.t);showToast.t=setTimeout(()=>els.toast.hidden=true,3500)}
-function subjectUrl(subject){return `index.html?subject=${encodeURIComponent(subject)}&build=50`}
+function subjectUrl(subject){return `index.html?subject=${encodeURIComponent(subject)}&build=51`}
 
 function renderSideSubjects(){
   els.sideSubjects.innerHTML=subjectOrder.map(s=>{
@@ -172,8 +172,8 @@ function renderSideSubjects(){
 
 function subjectCard(s){
   const m=subjectMeta[s],p=palette[s], subjectTopics=topics.filter(t=>t.subject===s), free=m.access==='free';
-  return `<article class="subject-card" data-name="${m.name.toLowerCase()} ${m.code}">
-    <div class="subject-card-top"><div class="big-icon ${p.cls}">${p.icon}</div><span class="badge ${free?'free':'premium'}">${free?'★ FREE':'♛ PREMIUM'}</span></div>
+  return `<article class="subject-card hub-subject-${s}" data-name="${m.name.toLowerCase()} ${m.code}">
+    <div class="subject-card-top"><div class="big-icon ${p.cls}" aria-hidden="true">${({maths:"∑",physics:"⚛",chemistry:"⚗",accounting:"▤"})[s]||p.icon}</div><span class="badge ${free?'free':'premium'}">${free?'★ FREE':'♛ PREMIUM'}</span></div>
     <div class="code">CAMBRIDGE IGCSE · ${m.code}</div><h3>${m.name}</h3>
     <p>Every topic in the syllabus includes organised topical questions from the last 5 years.</p>
     <div class="subject-stats"><span><b>${subjectTopics.length}</b> topics</span><span><b>${totalQuestions(s)}</b> questions</span></div>

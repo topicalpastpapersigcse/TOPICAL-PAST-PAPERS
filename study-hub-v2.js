@@ -6,7 +6,7 @@ const saveKey='igcse-saved-topics-v2', recentKey='igcse-recent-topic-v2', comple
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
 const write=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch{showToast('Your browser did not allow saving progress.');return false}};
 const setOf=key=>{const value=read(key,[]);return new Set(Array.isArray(value)?value:[])};
-const topicLink=t=>'topical-papers.html?subject='+encodeURIComponent(t.subject)+'&build=50&topic='+encodeURIComponent(t.id);
+const topicLink=t=>'topical-papers.html?subject='+encodeURIComponent(t.subject)+'&build=51&topic='+encodeURIComponent(t.id);
 const topicById=id=>topics.find(t=>t.id===id);
 function refresh(){
   const completed=setOf(completeKey), saved=setOf(saveKey), done=topics.filter(t=>completed.has(t.id)).length;
@@ -15,6 +15,9 @@ function refresh(){
   if(q('#topicCountStat'))q('#topicCountStat').textContent=topics.length;
   if(q('#hubHeroProgress'))q('#hubHeroProgress').textContent=pct+'%';
   if(q('#hubHeroBar'))q('#hubHeroBar').style.width=pct+'%';
+  if(q('#hubPlanRing'))q('#hubPlanRing').style.setProperty('--hub-angle',pct*3.6+'deg');
+  if(q('#hubDoneCount'))q('#hubDoneCount').textContent=done;
+  if(q('#hubSavedCount'))q('#hubSavedCount').textContent=topics.filter(t=>saved.has(t.id)).length;
   document.querySelectorAll('[data-hub-complete]').forEach(b=>{const yes=completed.has(b.dataset.hubComplete);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'✓ Completed':'○ Mark complete'});
   document.querySelectorAll('[data-hub-save]').forEach(b=>{const yes=saved.has(b.dataset.hubSave);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'★ Saved':'☆ Save'});
   const resume=q('#hubResume'), recent=read(recentKey,null), last=topicById(recent?.id);

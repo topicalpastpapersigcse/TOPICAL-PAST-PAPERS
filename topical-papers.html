@@ -19,6 +19,7 @@
     @media(max-width:620px){.topical-page-intro{padding:17px}.topical-page-intro h2{font-size:23px}}
   </style>
   <link rel="stylesheet" href="study-hub-v2.css?v=50">
+<link rel="stylesheet" href="study-hub-neon.css?v=51">
 </head>
 <body class="topical-only-page hub-v2">
   <aside class="sidebar">
@@ -156,16 +157,16 @@
 
   <script src="app-config.js?v=25"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="app.js?v=50"></script>
+  <script src="app.js?v=51"></script>
   <script src="v12-ui.js?v=25"></script>
   <script src="v15-payment-reset.js?v=35"></script>
-  <script src="v16-navigation-tools.js?v=50" data-v16-navigation-tools="true"></script>
+  <script src="v16-navigation-tools.js?v=51" data-v16-navigation-tools="true"></script>
   <script>
     (() => {
       const params = new URLSearchParams(location.search);
       const subject = params.get('subject');
       if (!subject) {
-        location.replace('index.html?build=50');
+        location.replace('index.html?build=51');
         return;
       }
 
@@ -174,7 +175,7 @@
         const newBack = oldBack.cloneNode(true);
         oldBack.replaceWith(newBack);
         newBack.addEventListener('click', () => {
-          location.href = `index.html?subject=${encodeURIComponent(subject)}&build=50`;
+          location.href = `index.html?subject=${encodeURIComponent(subject)}&build=51`;
         });
       }
 
@@ -184,6 +185,6 @@
       document.title = `${names[subject] || 'Subject'} Topical Past Papers | Topical IGCSE`;
     })();
   </script>
-  <script src="study-hub-v2.js?v=50"></script>
+  <script src="study-hub-v2.js?v=51"></script>
 </body>
 </html>

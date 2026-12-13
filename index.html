@@ -63,17 +63,18 @@
     }
   </style>
   <link rel="stylesheet" href="study-hub-v2.css?v=50">
+<link rel="stylesheet" href="study-hub-neon.css?v=51">
 </head>
 <body class="hub-v2">
   <aside class="sidebar">
-    <a class="brand" href="index.html?build=50" aria-label="Study Hub dashboard">
+    <a class="brand" href="index.html?build=51" aria-label="Study Hub dashboard">
       <span class="brand-mark"><i></i><i></i><i></i></span>
       <span class="brand-copy"><b>Study Hub</b><small>CAMBRIDGE IGCSE</small></span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link" data-page="subjects" href="index.html?build=50"><span class="nav-icon">▦</span><span>All Subjects</span></a>
-      <a class="nav-link" href="index.html?build=50#progress"><span class="nav-icon">↗</span><span>My Progress</span></a>
+      <a class="nav-link hub-home-link" href="index.html?build=51"><span class="nav-icon">⌂</span><span>Home</span></a><a class="nav-link" data-page="subjects" href="index.html?build=51#subjects"><span class="nav-icon">▦</span><span>All Subjects</span></a>
+      <a class="nav-link" href="index.html?build=51#progress"><span class="nav-icon">↗</span><span>My Progress</span></a><a class="nav-link" href="index.html?build=51#saved"><span class="nav-icon">☆</span><span>Saved topics</span></a>
     </nav>
 
     <div class="side-heading">SUBJECT LIBRARY</div>
@@ -81,7 +82,7 @@
 
     <div class="premium-box" id="premiumSideBox">
       <div class="premium-box-head"><span class="crown">♛</span><span class="premium-mini" id="premiumSideLabel">PREMIUM</span></div>
-      <b id="premiumSideTitle">Unlock premium subjects</b>
+      <b id="premiumSideTitle">Study Hub Premium</b>
       <p id="premiumSideText">Mathematics, Physics and Accounting for 30 days.</p>
       <button id="upgradeSide" type="button">Get 30-Day Access</button>
       <small id="premiumSideMeta">US$20 once · no renewal</small>
@@ -120,23 +121,32 @@
 
     <main>
       <section id="dashboardPage" class="page">
-<section class="hub-hero" aria-labelledby="hubWelcome">
-  <div class="hub-hero-copy"><span class="hub-kicker">CAMBRIDGE IGCSE · STUDY SMARTER</span><h1 id="hubWelcome">Your next grade<br>starts <em>here.</em></h1><p>Master every topic, practise real exam questions and build confidence, one study session at a time.</p><div class="hub-hero-actions"><a class="hub-primary" href="#subjects">Explore subjects <span>→</span></a><a class="hub-secondary" href="#progress">My progress</a></div><div class="hub-trust">✓ Topic-by-topic practice <span>·</span> ✓ Mark schemes where available</div></div>
-  <div class="hub-hero-panel"><span class="hub-kicker">YOUR STUDY PLAN</span><div class="hub-today"><span class="hub-orb">✦</span><div><b>Make today count</b><small>Pick up where you left off</small></div></div><a id="hubResume" class="hub-resume" href="topical-papers.html?subject=chemistry&build=50"><span><small>START PRACTISING</small><b>Chemistry topical papers</b></span><span>→</span></a><div class="hub-mini-progress"><div><span>Topics completed</span><b id="hubHeroProgress">0%</b></div><div class="hub-track"><i id="hubHeroBar"></i></div></div><span class="hub-panel-foot">Your progress is saved on this device.</span></div>
+<section class="hub-hero hub-neon-hero" aria-labelledby="hubWelcome">
+  <div class="hub-hero-copy"><span class="hub-kicker">THE CAMBRIDGE IGCSE STUDY PLATFORM</span><h1 id="hubWelcome">Study smarter for<br>your <em>IGCSEs.</em></h1><p>Master every topic, practise real exam questions, and build the confidence to achieve your target grades.</p><div class="hub-hero-actions"><a class="hub-primary" href="#subjects"><span>▶</span> Start studying <span>→</span></a><a class="hub-secondary" href="#progress"><span>▥</span> View my progress</a></div><div class="hub-trust">✓ Topic practice &nbsp; ✓ Past papers &nbsp; ✓ Mark schemes</div></div>
+  <div class="hub-hero-art" role="img" aria-label="Illustration of a student revising at a laptop"></div>
 </section>
-        <section class="section-block home-dashboard" id="subjects">
+<nav class="hub-feature-strip" aria-label="Study shortcuts">
+<a href="#subjects"><span class="hub-feature-icon">◎</span><div><b>Topic practice</b><small>Build understanding</small></div></a>
+<a href="#subjects"><span class="hub-feature-icon">▤</span><div><b>Past papers</b><small>Exam questions by topic</small></div></a>
+<a href="#subjects"><span class="hub-feature-icon">☑</span><div><b>Mark schemes</b><small>Check your answers</small></div></a>
+<a href="#saved"><span class="hub-feature-icon">☆</span><div><b>Saved topics</b><small>Your revision list</small></div></a>
+<a href="#progress"><span class="hub-feature-icon">▥</span><div><b>Study progress</b><small>Track improvement</small></div></a>
+</nav>
+        <div class="hub-home-layout"><section class="section-block home-dashboard" id="subjects">
           <div class="section-head home-head">
             <div>
-              <span class="eyebrow"><i></i> HOME DASHBOARD</span>
-              <h2>Explore your subjects</h2>
-              <p>All four subjects are ready below. Open one to start practising.</p>
+              <span class="hub-kicker">EXPLORE SUBJECTS</span>
+              <h2>Choose a subject to start studying</h2>
+              <p>Cambridge IGCSE · Choose your syllabus</p>
             </div>
-            <div class="free-highlight"><span>★</span><div><b>Chemistry is free</b><small>Start practising without Premium</small></div></div>
+            <span class="hub-course-pill">Cambridge IGCSE</span>
           </div>
 
           <div id="hubSearchResults" class="hub-search-results" hidden></div><div id="subjectGrid" class="subject-grid subjects-first"></div>
 
-          <div class="hub-progress-heading" id="progress"><span class="hub-kicker">YOUR DASHBOARD</span><h2>Track your progress</h2><p>Small steps make a big difference. Mark topics complete as you revise.</p></div><div class="home-metrics home-metrics-after">
+          </section>
+<aside class="hub-hero-panel hub-plan" id="progress"><div class="hub-plan-heading"><span class="hub-plan-symbol">◎</span><h2>Your study plan</h2></div><div class="hub-plan-body"><div class="hub-plan-ring" id="hubPlanRing"><b id="hubHeroProgress">0%</b><small>Complete</small></div><div class="hub-plan-resume"><a id="hubResume" class="hub-resume" href="topical-papers.html?subject=chemistry&build=51"><span><small>START PRACTISING</small><b>Chemistry topical papers</b></span><span>→</span></a><div class="hub-track"><i id="hubHeroBar"></i></div></div></div><div class="hub-plan-stats"><div><span>✓</span><div><b id="hubDoneCount">0</b><small>Topics completed</small></div></div><a href="#saved"><span>☆</span><div><b id="hubSavedCount">0</b><small>Saved topics</small></div></a></div><p class="hub-panel-foot">Progress is saved on this device.</p></aside>
+</div><section class="hub-overview"><div class="hub-progress-heading"><span class="hub-kicker">YOUR DASHBOARD</span><h2>Track your progress</h2><p>Small steps make a big difference. Mark topics complete as you revise.</p></div><div class="home-metrics home-metrics-after">
             <article class="stat-card progress-stat compact-progress">
               <div class="stat-title"><span>Study progress</span><strong id="overallPercent">0%</strong></div>
               <div class="ring" id="progressRing"><b id="ringText">0%</b></div>
@@ -146,7 +156,7 @@
             <article class="stat-card"><div class="stat-icon">▤</div><div><span>Topical packs</span><strong id="topicCountStat">—</strong><small>Recent exam-style practice</small></div></article>
           </div>
         </section>
-        <section class="hub-library"><div class="hub-library-head"><div><span class="hub-kicker">YOUR COLLECTION</span><h2>Saved topics</h2></div><a href="#subjects">Browse subjects →</a></div><div id="hubSaved"></div></section>
+        <section class="hub-library" id="saved"><div class="hub-library-head"><div><span class="hub-kicker">YOUR COLLECTION</span><h2>Saved topics</h2></div><a href="#subjects">Browse subjects →</a></div><div id="hubSaved"></div></section>
       </section>
 
       <section id="subjectPage" class="page" hidden>
@@ -212,11 +222,11 @@
   <div id="toast" class="toast" hidden></div>
   <script src="app-config.js?v=25"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="app.js?v=50"></script>
+  <script src="app.js?v=51"></script>
   <script src="v12-ui.js?v=25"></script>
   <script src="v15-payment-reset.js?v=38"></script>
-  <script src="resource-gateway.js?v=50"></script>
-  <script src="v16-navigation-tools.js?v=50" data-v16-navigation-tools="true"></script>
+  <script src="resource-gateway.js?v=51"></script>
+  <script src="v16-navigation-tools.js?v=51" data-v16-navigation-tools="true"></script>
   <script>
     document.addEventListener('click', event => {
       const card = event.target.closest('.subject-card');
@@ -225,6 +235,6 @@
       if (subjectButton) subjectButton.click();
     });
   </script>
-  <script src="study-hub-v2.js?v=50"></script>
+  <script src="study-hub-v2.js?v=51"></script>
 </body>
 </html>
